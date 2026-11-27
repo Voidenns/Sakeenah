@@ -16,6 +16,8 @@ struct SakeenahApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.background.ignoresSafeArea())
                 .environmentObject(model)
                 .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "ar_SA"))

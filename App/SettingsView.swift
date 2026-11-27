@@ -39,7 +39,7 @@ struct SettingsView: View {
                 Link("مصدر القرآن والخط: QuranEnc", destination: URL(string: "https://quranenc.com/ar/home/api")!)
                 Link("حساب الصلاة: Adhan Swift", destination: URL(string: "https://github.com/batoulapps/adhan-swift")!)
                 Text("لا حساب مستخدم ولا إعلانات أو أدوات تحليل. تبقى إعداداتك وموقع الحساب على الجهاز. تحديد اسم المدينة يستخدم خدمة Apple الجغرافية، والتحقق الاختياري من القرآن يتصل بـQuranEnc.").font(.caption).foregroundStyle(.secondary)
-                Text("سَكينة · إصدار تطويري 0.1.0").font(.caption)
+                Text("سَكينة · \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))").font(.caption)
             }
         }.navigationTitle("الإعدادات")
             .onChange(of: model.preferences) { _, _ in model.refresh() }

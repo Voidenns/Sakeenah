@@ -11,4 +11,5 @@ mkdir -p build/Payload
 ditto build/DerivedData/Build/Products/Release-iphoneos/Sakeenah.app build/Payload/Sakeenah.app
 cd build
 ditto -c -k --keepParent Payload Sakeenah-unsigned.ipa
+python3 ../scripts/verify-ipa.py Sakeenah-unsigned.ipa
 echo 'Created build/Sakeenah-unsigned.ipa — sign the app and its extension before installation.'

@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode
@@ -30,6 +30,15 @@ jobs:
         run: swift test --package-path Core
       - name: Build unsigned IPA
         run: bash scripts/build-ipa.sh
+      - name: Verify full-screen layout on three iPhones
+        run: bash scripts/verify-layout.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Sakeenah-layout-evidence
+          path: build/layout/
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: Sakeenah-unsigned-IPA
