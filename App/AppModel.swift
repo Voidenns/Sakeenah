@@ -77,7 +77,7 @@ final class AppModel: ObservableObject {
 }
 
 @MainActor
-final class LocationService: NSObject, ObservableObject, CLLocationManagerDelegate {
+final class LocationService: NSObject, ObservableObject, @preconcurrency CLLocationManagerDelegate {
     @Published var isLoading = false
     @Published var message = ""
     private let manager = CLLocationManager()

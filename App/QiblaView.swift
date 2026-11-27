@@ -3,7 +3,7 @@ import CoreLocation
 import SakeenahCore
 
 @MainActor
-final class HeadingService: NSObject, ObservableObject, CLLocationManagerDelegate {
+final class HeadingService: NSObject, ObservableObject, @preconcurrency CLLocationManagerDelegate {
     @Published var trueHeading: Double?
     @Published var accuracy: Double?
     private let manager = CLLocationManager()

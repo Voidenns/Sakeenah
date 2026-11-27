@@ -7,11 +7,15 @@ enum Theme {
     static let forest = Color(red: 0.04, green: 0.19, blue: 0.16)
     static let background = Color(uiColor: .systemGroupedBackground)
     static let surface = Color(uiColor: .secondarySystemGroupedBackground)
-    static func quranFont(size: CGFloat) -> Font {
+    private static let quranFontName: String? = {
         guard let url = Bundle.main.url(forResource: "Hafs_20", withExtension: "ttf"),
               let provider = CGDataProvider(url: url as CFURL), let font = CGFont(provider),
-              let name = font.postScriptName else { return .system(size: size, design: .serif) }
-        return .custom(name as String, size: size, relativeTo: .title)
+              let name = font.postScriptName else { return nil }
+        return name as String
+    }()
+    static func quranFont(size: CGFloat) -> Font {
+        guard let name = quranFontName else { return .system(size: size, design: .serif) }
+        return .custom(name, size: size, relativeTo: .title)
     }
 }
 
