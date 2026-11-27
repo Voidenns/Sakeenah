@@ -50,6 +50,9 @@ final class FullScreenLayoutTests: XCTestCase {
         XCTAssertTrue(fatiha.waitForExistence(timeout: 5))
         XCTAssertTrue(fatiha.isHittable, "The first Quran row is hidden under the navigation bar")
         fatiha.tap()
+        let readingButton = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "تابع من هنا")).firstMatch
+        let readerReady = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in readingButton.isHittable }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [readerReady], timeout: 10), .completed, "Reader did not finish opening")
         let reader = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         reader.name = "\(Int(display.width))x\(Int(display.height))-reader"
         reader.lifetime = .keepAlways
