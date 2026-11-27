@@ -30,18 +30,49 @@ jobs:
         run: swift test --package-path Core
       - name: Build unsigned IPA
         run: bash scripts/build-ipa.sh
-      - name: Verify full-screen layout on three iPhones
-        run: bash scripts/verify-layout.sh
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Sakeenah-layout-evidence
-          path: build/layout/
-          if-no-files-found: warn
-          retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
           name: Sakeenah-unsigned-IPA
           path: build/Sakeenah-unsigned.ipa
           if-no-files-found: error
+          retention-days: 14
+  layout:
+    name: Layout - ${{ matrix.label }}
+    runs-on: macos-15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - label: iPhone-16-Pro-iOS18
+            phone: iPhone 16 Pro
+            os: '18.5'
+            xcode: '16.4'
+          - label: iPhone-SE-iOS18
+            phone: iPhone SE (3rd generation)
+            os: '18.5'
+            xcode: '16.4'
+          - label: iPhone-16-Pro-Max-iOS18
+            phone: iPhone 16 Pro Max
+            os: '18.5'
+            xcode: '16.4'
+          - label: iPhone-16-Pro-iOS26
+            phone: iPhone 16 Pro
+            os: '26.2'
+            xcode: '26.2'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Run full-screen UI tests
+        run: bash scripts/verify-layout.sh '${{ matrix.phone }}' '${{ matrix.os }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Layout-${{ matrix.label }}
+          path: build/layout/
+          if-no-files-found: warn
           retention-days: 14

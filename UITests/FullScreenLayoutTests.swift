@@ -16,7 +16,11 @@ final class FullScreenLayoutTests: XCTestCase {
 
         let window = app.windows.firstMatch
         XCTAssertTrue(window.waitForExistence(timeout: 15))
-        let display = UIScreen.main.bounds
+        // UIScreen.main belongs to the XCTest runner, whose compatibility viewport
+        // can be 320x480. SpringBoard supplies the real device coordinate space.
+        let display = XCUIApplication(bundleIdentifier: "com.apple.springboard").frame
+        XCTAssertGreaterThanOrEqual(display.width, 375)
+        XCTAssertGreaterThanOrEqual(display.height, 667)
         let tabs = ["اليوم", "القرآن", "الأذكار", "القبلة", "الإعدادات"]
         for title in tabs {
             let tabBar = app.tabBars.firstMatch
