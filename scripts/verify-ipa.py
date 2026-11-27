@@ -8,7 +8,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     info = plistlib.loads(archive.read(app + "Info.plist"))
     assert info["CFBundleShortVersionString"] == "0.1.2", "Unexpected app version"
     assert info["CFBundleVersion"] == "3", "Unexpected build number"
-    assert info["UIDeviceFamily"] == [1], "Expected native iPhone target"
+    assert info["UIDeviceFamily"] == [1], f"Expected native iPhone target, got {info['UIDeviceFamily']!r}"
     assert "UIApplicationSceneManifest" in info, "Missing scene lifecycle metadata"
     assert "UISceneConfigurations" in info["UIApplicationSceneManifest"]
     launch = info["UILaunchStoryboardName"]
