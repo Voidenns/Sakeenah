@@ -10,7 +10,7 @@
   <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
   <key>LSRequiresIPhoneOS</key><true/>
   <key>UIRequiresFullScreen</key><true/>
-  <key>UILaunchScreen</key><dict/>
+  <key>UILaunchStoryboardName</key><string>LaunchScreen</string>
   <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
   <key>NSLocationWhenInUseUsageDescription</key><string>نستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة على جهازك.</string>
   <key>SakeenahAppGroup</key><string>$(APP_GROUP_ID)</string>
