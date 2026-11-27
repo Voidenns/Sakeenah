@@ -1,0 +1,50 @@
+name: Sakeenah
+options:
+  bundleIdPrefix: com.rakan.sakeenah
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+packages:
+  SakeenahCore:
+    path: Core
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: 1
+    TARGETED_DEVICE_FAMILY: "1"
+    APP_GROUP_ID: group.com.rakan.sakeenah
+targets:
+  Sakeenah:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    dependencies:
+      - package: SakeenahCore
+      - target: SakeenahWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rakan.sakeenah
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Configuration/App-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Configuration/App.entitlements
+    scheme:
+      gatherCoverageData: true
+  SakeenahWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+    dependencies:
+      - package: SakeenahCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rakan.sakeenah.widgets
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Configuration/Widget-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Configuration/Widget.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES

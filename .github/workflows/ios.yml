@@ -1,0 +1,38 @@
+name: Build iOS IPA
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          xcodebuild -version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Validate Quran and configuration
+        run: node scripts/validate.mjs
+      - name: Run core tests
+        run: swift test --package-path Core
+      - name: Build unsigned IPA
+        run: bash scripts/build-ipa.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sakeenah-unsigned-IPA
+          path: build/Sakeenah-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

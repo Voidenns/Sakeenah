@@ -1,0 +1,12 @@
+{
+  "source": "https://quranenc.com/downloads/assets/Hafs_20.zip",
+  "documentation": "https://quranenc.com/en/home/api/",
+  "retrieved": "2026-11-27",
+  "edition": "KFGQPC Uthmanic Hafs v20 via QuranEnc",
+  "verses": 6236,
+  "surahs": 114,
+  "csvSHA256": "b8a49f903ade78a444c918d584f26ca184b5446720419a1d80b71a29573b3310",
+  "quranJSONSHA256": "1451fb51822ee8fe0099e6b0e0e13b0914c265f4a867232ba0bce33ba389c171",
+  "fontSHA256": "27a0727ef2f644da13b5b254befb85a7f3539d095a94caaceea2079cf5d7be5a",
+  "transformations": "Only CSV decoding and numeric metadata conversion; Quran text remains byte-for-byte identical as UTF-8 strings. No normalization of display text."
+}
